@@ -1,6 +1,14 @@
 pipeline {
     agent any
 
+triggers {
+	parameterizedCron(
+		'40 15 * * * % BROWSER=chrome;ENVIRONMENT=qa'
+		'42 15 * * * % BROWSER=edge;ENVIRONMENT=prod'
+		'44 15 * * * % BROWSER=firefox;ENVIRONMENT=uat'
+	)
+}
+
 parameters {
 	choice)
 	name: 'BROWSER',
